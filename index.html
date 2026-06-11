@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bretto — AI-Powered Enneagram Support</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f4f0;
+    color: #1a1a1a;
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 64px 40px 56px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    margin-bottom: 28px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .hero h1 span {
+    color: #7c6ee0;
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin: 0 auto 16px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .hero-name {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 8px;
+  }
+
+  .hero-name a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7c6ee0;
+    margin-bottom: 12px;
+  }
+
+  .section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1a1a1a;
+    line-height: 1.3;
+  }
+
+  .section p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #444;
+    max-width: 640px;
+  }
+
+  .divider {
+    height: 1px;
+    background: #e0ddd5;
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+  .how-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    border: 1px solid #e8e4dc;
+  }
+
+  .how-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #7c6ee0;
+    margin-bottom: 14px;
+  }
+
+  .how-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+
+  .how-card p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #666;
+  }
+
+  .scale-block {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e8e4dc;
+    padding: 36px 40px;
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .scale-block h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+  }
+
+  .scale-block p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .stat {
+    text-align: center;
+    flex: 1;
+  }
+
+  .stat-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: #7c6ee0;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.4;
+  }
+
+  .safety-block {
+    background: #f0eefa;
+    border-radius: 14px;
+    padding: 32px 36px;
+    margin-top: 36px;
+    border: 1px solid #d6cff5;
+  }
+
+  .safety-block h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #3c3489;
+    margin-bottom: 10px;
+  }
+
+  .safety-block p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4a4280;
+  }
+
+  .safety-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .safety-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #4a4280;
+    line-height: 1.5;
+  }
+
+  .safety-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7c6ee0;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .demo-section {
+    padding: 56px 0;
+  }
+
+  .demo-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+
+  .demo-section > .container > p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 36px;
+  }
+
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .phone {
+    background: #1a1a2e;
+    border-radius: 40px;
+    padding: 16px;
+    width: 340px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+  }
+
+  .phone-screen {
+    background: #ECE5DD;
+    border-radius: 28px;
+    overflow: hidden;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wa-header {
+    background: #1ebe6d;
+    padding: 14px 16px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wa-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #7c6ee0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .wa-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .wa-status {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .wa-messages {
+    flex: 1;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .msg {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  .msg-time {
+    font-size: 10px;
+    color: rgba(0,0,0,0.35);
+    margin-top: 3px;
+    text-align: right;
+  }
+
+  .msg.user {
+    background: #DCF8C6;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    color: #1a1a1a;
+  }
+
+  .msg.bretto {
+    background: #fff;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    color: #1a1a1a;
+  }
+
+  .msg.bretto strong {
+    color: #7c6ee0;
+    font-weight: 600;
+  }
+
+  .date-divider {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    background: rgba(255,255,255,0.5);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    align-self: center;
+    margin: 4px 0;
+  }
+
+  .escalation-note {
+    background: #fff3cd;
+    border-left: 3px solid #ffc107;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #856404;
+    margin: 0 12px 12px;
+    line-height: 1.5;
+  }
+
+  .brett-block {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e8e4dc;
+    padding: 36px 40px;
+    margin-top: 36px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .brett-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #7c6ee0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .brett-block h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+
+  .brett-block p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #555;
+  }
+
+  .brett-block a {
+    color: #7c6ee0;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 10px;
+    display: inline-block;
+    border-bottom: 1px solid #d6cff5;
+  }
+
+  footer {
+    background: #1a1a2e;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+  }
+
+  footer span {
+    color: rgba(255,255,255,0.6);
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 36px; }
+    .how-grid { grid-template-columns: 1fr; }
+    .scale-block { grid-template-columns: 1fr; }
+    .safety-items { grid-template-columns: 1fr; }
+    .brett-block { flex-direction: column; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Concept overview</div>
+  <h1>Meet <span>Bretto</span></h1>
+  <p class="hero-sub">Your Enneagram-aware companion for the moments work gets hard. Available on WhatsApp — for everyone in your business, not just the C-suite.</p>
+  <p class="hero-name">A concept by <a href="https://brettwsimpson.com" target="_blank">Brett W Simpson</a></p>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-label">The problem</div>
+    <h2>Coaching has always been reserved for the few</h2>
+    <p>Most organisations invest in executive coaching for their senior leaders and leave everyone else to navigate the hard moments alone. A difficult conversation with a manager. A conflict with a peer. A day where everything feels too much. Bretto changes that.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-label">How it works</div>
+    <h2>Simple by design</h2>
+    <p>Bretto lives in WhatsApp — where your people already are. No new app. No login. No friction.</p>
+
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">01 — Onboarding</div>
+        <h3>The assessment</h3>
+        <p>Each person in the business completes a guided Enneagram assessment with Brett. Their type is recorded and forms the basis of every future Bretto interaction.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">02 — In the moment</div>
+        <h3>The conversation</h3>
+        <p>When someone is having a hard day at work, they open WhatsApp and message Bretto. Bretto responds with awareness of who they are — their type, their patterns, their growth edge.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">03 — The safety net</div>
+        <h3>Human in the loop</h3>
+        <p>Bretto knows its limits. When a conversation needs more than a supportive nudge, it flags Brett directly. No-one slips through the cracks.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-label">The scale story</div>
+    <h2>One practitioner. Five hundred people.</h2>
+
+    <div class="scale-block">
+      <div>
+        <h3>The traditional model has a ceiling</h3>
+        <p>A skilled Enneagram practitioner can work meaningfully with a handful of executives. The rest of the business — the managers, the teams, the people on the floor — never access that support.</p>
+        <br>
+        <p>Bretto is the infrastructure that lets one practitioner extend their reach across an entire organisation, without losing the quality or the human touch that makes this work matter.</p>
+      </div>
+      <div>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">500</div>
+            <div class="stat-label">people supported across one business</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">1</div>
+            <div class="stat-label">practitioner behind it all</div>
+          </div>
+        </div>
+        <div style="margin-top: 24px;">
+          <div class="stat">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">available when the hard moments happen — not just in scheduled sessions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="safety-block">
+      <h3>The guardrails that make this responsible</h3>
+      <p>Bretto is not therapy and does not pretend to be. It is a supportive first response, grounded in Enneagram awareness, with clear boundaries built in from the start.</p>
+      <div class="safety-items">
+        <div class="safety-item"><div class="safety-dot"></div><span>Bretto never assesses clinical urgency or mental health risk</span></div>
+        <div class="safety-item"><div class="safety-dot"></div><span>Escalation to Brett is automatic when conversations go beyond its scope</span></div>
+        <div class="safety-item"><div class="safety-dot"></div><span>Brett reviews escalations and decides whether to follow up directly</span></div>
+        <div class="safety-item"><div class="safety-dot"></div><span>All interactions are framed as reflection and awareness, not diagnosis</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="demo-section" style="background: #1a1a2e; padding: 64px 0;">
+  <div class="container">
+    <div class="section-label" style="color: #9d8fe8;">See it in action</div>
+    <h2 style="color: #fff; margin-bottom: 8px;">What a real conversation looks like</h2>
+    <p style="color: rgba(255,255,255,0.55); margin-bottom: 40px;">Sipho has had a rough day. He opens WhatsApp. Bretto already knows who he is.</p>
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="wa-header">
+            <div class="wa-avatar">B</div>
+            <div>
+              <div class="wa-name">Bretto</div>
+              <div class="wa-status">online</div>
+            </div>
+          </div>
+          <div class="wa-messages">
+            <div class="date-divider">Today</div>
+
+            <div class="msg user">
+              I had a really difficult day today
+              <div class="msg-time">14:32 ✓✓</div>
+            </div>
+
+            <div class="msg bretto">
+              Hi Sipho. Tell me more — what happened?
+              <div class="msg-time">14:32</div>
+            </div>
+
+            <div class="msg user">
+              I had a heated argument with my manager about the new policy. I said things I probably shouldn't have and now I feel terrible about it
+              <div class="msg-time">14:34 ✓✓</div>
+            </div>
+
+            <div class="msg bretto">
+              That sounds genuinely hard. The tension between wanting to keep the peace and feeling like something important wasn't being heard — that's a real pull for you.<br><br>
+              <strong>As a Type 2, you tend to take these moments very personally</strong> — especially when a relationship feels strained. That discomfort you're feeling right now is real, but it's also familiar territory.<br><br>
+              My suggestion: sit with it today. Don't fire off another message or try to fix it tonight. Sleep on it, and come back to me tomorrow — let's think through what you actually want to say.
+              <div class="msg-time">14:35</div>
+            </div>
+
+            <div class="msg user">
+              That's exactly it. I hate that I snapped. He'll think I'm difficult now
+              <div class="msg-time">14:37 ✓✓</div>
+            </div>
+
+            <div class="msg bretto">
+              One difficult conversation doesn't define how he sees you. And the fact that you're already reflecting on it says a lot.<br><br>
+              Check in with me tomorrow and we'll work out how to approach it. You've got this.
+              <div class="msg-time">14:38</div>
+            </div>
+
+          </div>
+          <div class="escalation-note">
+            🔔 <strong>If Sipho's messages had indicated deeper distress</strong>, Bretto would have paused the conversation and notified Brett directly for a personal follow-up.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section">
+    <div class="section-label">The practitioner</div>
+    <h2>Brett W Simpson</h2>
+    <div class="brett-block">
+      <div class="brett-avatar">BW</div>
+      <div>
+        <h3>Coaching, Enneagram & Emotional Agility</h3>
+        <p>Brett works with individuals, leaders and teams who want to step out of autopilot and live with greater awareness, integrity and choice. His approach integrates emotional agility, the Enneagram and whole-person wellbeing — practical and embodied, while making room for complexity, vulnerability and meaning.</p>
+        <p style="margin-top: 12px;">Bretto is Brett's methodology, scaled. The warmth, the safety, the awareness-first philosophy — all of it runs through every conversation.</p>
+        <a href="https://brettwsimpson.com" target="_blank">brettwsimpson.com →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Bretto is a concept by <span>Brett W Simpson</span>. This is a working overview — not a live product.</p>
+  <p style="margin-top: 8px;">Interested in bringing this to your organisation? <span>Get in touch with Brett directly.</span></p>
+</footer>
+
+</body>
+</html>
